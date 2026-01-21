@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Paradise - ร้านอาหารพิงค์พาราไดซ์</title>
+    
+    <!-- Google Fonts: Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons (For SVG Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        pink: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ec4899', // Primary
+                            600: '#db2777',
+                            700: '#be185d',
+                            800: '#9d174d',
+                            900: '#831843',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdf2f8; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ec4899; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #db2777; 
+        }
+
+        /* Toast Animation */
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .toast {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+        .toast.hiding {
+            animation: fadeOut 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-pink-50 text-gray-800 font-sans antialiased">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-md fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i data-lucide="utensils-crossed" class="h-8 w-8 text-pink-500 mr-2"></i>
+                    <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-pink-700">
+                        Pink Paradise
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-gray-600 hover:text-pink-500 font-medium transition">หน้าแรก</a>
+                    <a href="#menu" class="text-gray-600 hover:text-pink-500 font-medium transition">เมนูแนะนำ</a>
+                    <a href="#promotions" class="text-gray-600 hover:text-pink-500 font-medium transition">โปรโมชั่น</a>
+                    <a href="#contact" class="text-gray-600 hover:text-pink-500 font-medium transition">ติดต่อเรา</a>
+                    <button onclick="showToast('ยังไม่เปิดให้บริการจองออนไลน์ในขณะนี้')" class="bg-pink-500 hover:bg-pink-600 text-white px-5 py-2 rounded-full font-medium transition shadow-lg hover:shadow-pink-500/30 transform hover:-translate-y-0.5">
+                        จองโต๊ะ
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-pink-500 focus:outline-none p-2">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 pt-2 pb-4 space-y-1 shadow-lg">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-600 hover:text-pink-500 hover:bg-pink-50 rounded-md">หน้าแรก</a>
+                <a href="#menu" class="block px-3 py-2 text-base font-medium text-gray-600 hover:text-pink-500 hover:bg-pink-50 rounded-md">เมนูแนะนำ</a>
+                <a href="#promotions" class="block px-3 py-2 text-base font-medium text-gray-600 hover:text-pink-500 hover:bg-pink-50 rounded-md">โปรโมชั่น</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium text-gray-600 hover:text-pink-500 hover:bg-pink-50 rounded-md">ติดต่อเรา</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-20 h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <!-- Background Decoration -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-0 right-0 w-1/2 h-full bg-pink-100/50 skew-x-12 transform origin-top-right"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+            <div class="absolute top-0 right-0 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                ความอร่อยในบรรยากาศ<br/>
+                <span class="text-pink-500">สีชมพูที่คุณหลงรัก</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                ดื่มด่ำกับรสชาติอาหารฟิวชั่น และขนมหวานสุดพิเศษ ท่ามกลางบรรยากาศแสนอบอุ่นและโรแมนติกที่ Pink Paradise
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#menu" class="bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-full text-lg font-semibold transition shadow-lg hover:shadow-pink-500/40 flex items-center justify-center">
+                    <i data-lucide="book-open" class="mr-2 h-5 w-5"></i> ดูเมนู
+                </a>
+                <button onclick="showToast('โปรดโทร 02-123-4567 เพื่อจองโต๊ะ')" class="bg-white hover:bg-gray-50 text-pink-500 border-2 border-pink-500 px-8 py-3 rounded-full text-lg font-semibold transition flex items-center justify-center">
+                    <i data-lucide="phone" class="mr-2 h-5 w-5"></i> โทรจอง
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-pink-500 font-semibold tracking-wide uppercase">Our Menu</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">เมนูแนะนำยอดนิยม</h3>
+                <div class="w-24 h-1 bg-pink-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Menu Tabs -->
+            <div class="flex justify-center space-x-2 md:space-x-4 mb-10 overflow-x-auto pb-4">
+                <button class="menu-tab active bg-pink-500 text-white px-6 py-2 rounded-full font-medium transition shadow-md whitespace-nowrap" onclick="filterMenu('all', this)">ทั้งหมด</button>
+                <button class="menu-tab bg-pink-50 text-gray-600 hover:bg-pink-100 px-6 py-2 rounded-full font-medium transition whitespace-nowrap" onclick="filterMenu('main', this)">จานหลัก</button>
+                <button class="menu-tab bg-pink-50 text-gray-600 hover:bg-pink-100 px-6 py-2 rounded-full font-medium transition whitespace-nowrap" onclick="filterMenu('dessert', this)">ของหวาน</button>
+                <button class="menu-tab bg-pink-50 text-gray-600 hover:bg-pink-100 px-6 py-2 rounded-full font-medium transition whitespace-nowrap" onclick="filterMenu('drink', this)">เครื่องดื่ม</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-grid">
+                
+                <!-- Item 1: Main -->
+                <div class="menu-item main group bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="relative h-60 overflow-hidden bg-gray-200">
+                         <!-- Fallback with error handling -->
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                             alt="สปาเก็ตตี้พิงค์ซอส" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-bold text-pink-600 shadow-sm">
+                            Recommended
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold text-gray-900">สปาเก็ตตี้พิงค์ซอสกุ้ง</h4>
+                            <span class="text-xl font-bold text-pink-500">฿250</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-4">เส้นสปาเก็ตตี้เหนียวนุ่ม ผัดกับซอสครีมมะเขือเทศสูตรพิเศษ พร้อมกุ้งตัวโต</p>
+                        <button onclick="addToCart('สปาเก็ตตี้พิงค์ซอสกุ้ง')" class="w-full bg-pink-50 text-pink-600 hover:bg-pink-500 hover:text-white py-2 rounded-lg font-medium transition flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-cart" class="h-4 w-4"></i> สั่งอาหาร
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 2: Main -->
+                <div class="menu-item main group bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="relative h-60 overflow-hidden bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="พิซซ่าฮาวายเอี้ยน" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold text-gray-900">พิซซ่าพิงค์พาราไดซ์</h4>
+                            <span class="text-xl font-bold text-pink-500">฿320</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-4">พิซซ่าแป้งบางกรอบ หน้าแซลมอนรมควันและซอสสูตรลับเฉพาะของร้าน</p>
+                        <button onclick="addToCart('พิซซ่าพิงค์พาราไดซ์')" class="w-full bg-pink-50 text-pink-600 hover:bg-pink-500 hover:text-white py-2 rounded-lg font-medium transition flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-cart" class="h-4 w-4"></i> สั่งอาหาร
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 3: Dessert -->
+                <div class="menu-item dessert group bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="relative h-60 overflow-hidden bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="สตรอว์เบอร์รีชีสเค้ก" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold text-gray-900">สตรอว์เบอร์รีชีสเค้ก</h4>
+                            <span class="text-xl font-bold text-pink-500">฿180</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-4">ชีสเค้กเนื้อเนียนนุ่ม ราดด้วยซอสสตรอว์เบอร์รีสด รสชาติเปรี้ยวหวานลงตัว</p>
+                        <button onclick="addToCart('สตรอว์เบอร์รีชีสเค้ก')" class="w-full bg-pink-50 text-pink-600 hover:bg-pink-500 hover:text-white py-2 rounded-lg font-medium transition flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-cart" class="h-4 w-4"></i> สั่งอาหาร
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 4: Drink -->
+                <div class="menu-item drink group bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="relative h-60 overflow-hidden bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1525694384366-4879405d4303?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="พิงค์มิลค์เชค" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold text-gray-900">พิงค์มิลค์เชค</h4>
+                            <span class="text-xl font-bold text-pink-500">฿120</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-4">นมสดปั่นผสมไอศกรีมสตรอว์เบอร์รี ท็อปปิ้งด้วยวิปครีมและเชอร์รี่</p>
+                        <button onclick="addToCart('พิงค์มิลค์เชค')" class="w-full bg-pink-50 text-pink-600 hover:bg-pink-500 hover:text-white py-2 rounded-lg font-medium transition flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-cart" class="h-4 w-4"></i> สั่งอาหาร
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 5: Dessert -->
+                <div class="menu-item dessert group bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="relative h-60 overflow-hidden bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1626803775151-61d756612fcd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="มาการองรวมรส" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold text-gray-900">มาการองพาสเทล</h4>
+                            <span class="text-xl font-bold text-pink-500">฿150</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-4">เซ็ตมาการอง 5 ชิ้น 5 รสชาติ สีสันสดใส กรอบนอกนุ่มใน</p>
+                        <button onclick="addToCart('มาการองพาสเทล')" class="w-full bg-pink-50 text-pink-600 hover:bg-pink-500 hover:text-white py-2 rounded-lg font-medium transition flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-cart" class="h-4 w-4"></i> สั่งอาหาร
+                        </button>
+                    </div>
+                </div>
+
+                 <!-- Item 6: Drink -->
+                 <div class="menu-item drink group bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="relative h-60 overflow-hidden bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="อิตาเลียนโซดา" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold text-gray-900">โรสลิ้นจี่โซดา</h4>
+                            <span class="text-xl font-bold text-pink-500">฿95</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-4">ความสดชื่นจากลิ้นจี่ผสมกลิ่นกุหลาบอ่อนๆ ซ่าสะใจ</p>
+                        <button onclick="addToCart('โรสลิ้นจี่โซดา')" class="w-full bg-pink-50 text-pink-600 hover:bg-pink-500 hover:text-white py-2 rounded-lg font-medium transition flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-cart" class="h-4 w-4"></i> สั่งอาหาร
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Section -->
+    <section id="promotions" class="py-20 bg-pink-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-gradient-to-r from-pink-500 to-purple-600 overflow-hidden shadow-2xl relative">
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-60 h-60 bg-white/10 rounded-full blur-3xl"></div>
+                
+                <div class="md:flex items-center relative z-10">
+                    <div class="md:w-1/2 p-10 md:p-16 text-white">
+                        <span class="bg-white/20 text-white px-3 py-1 rounded-full text-sm font-semibold mb-4 inline-block backdrop-blur-sm">
+                            Special Offer
+                        </span>
+                        <h2 class="text-4xl md:text-5xl font-bold mb-4">มา 4 จ่าย 3!</h2>
+                        <p class="text-pink-100 text-lg mb-8">
+                            โปรโมชั่นพิเศษสำหรับเดือนแห่งความรัก เพียงชวนเพื่อนมาทานอาหารครบ 4 ท่าน รับสิทธิ์ทานฟรีทันที 1 ท่าน (เฉพาะบุฟเฟต์ของหวาน)
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="showToast('รับสิทธิ์โปรโมชั่นเรียบร้อย!')" class="bg-white text-pink-600 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition shadow-lg">
+                                รับสิทธิ์เลย
+                            </button>
+                            <div class="flex items-center text-pink-100">
+                                <i data-lucide="clock" class="mr-2 h-5 w-5"></i>
+                                <span>หมดเขต 28 ก.พ. นี้</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 h-64 md:h-auto relative">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="โปรโมชั่นร้านอาหาร" class="w-full h-full object-cover md:absolute md:inset-0 mix-blend-overlay opacity-80">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- About -->
+                <div>
+                    <div class="flex items-center mb-6">
+                        <i data-lucide="utensils-crossed" class="h-6 w-6 text-pink-500 mr-2"></i>
+                        <span class="text-xl font-bold">Pink Paradise</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        ร้านอาหารที่ใส่ใจในทุกรายละเอียด ตั้งแต่การคัดสรรวัตถุดิบไปจนถึงการตกแต่งจาน เพื่อให้คุณได้รับประสบการณ์ที่พิเศษที่สุด
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-pink-500 hover:bg-pink-500 hover:text-white transition">
+                            <i data-lucide="facebook" class="h-5 w-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-pink-500 hover:bg-pink-500 hover:text-white transition">
+                            <i data-lucide="instagram" class="h-5 w-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-pink-500 hover:bg-pink-500 hover:text-white transition">
+                            <i data-lucide="twitter" class="h-5 w-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-pink-500">ข้อมูลติดต่อ</h3>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="h-5 w-5 mr-3 mt-1 text-pink-500"></i>
+                            <span>123 ถนนสุขุมวิท เขตวัฒนา<br>กรุงเทพมหานคร 10110</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="h-5 w-5 mr-3 text-pink-500"></i>
+                            <span>02-123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="mail" class="h-5 w-5 mr-3 text-pink-500"></i>
+                            <span>hello@pinkparadise.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="clock" class="h-5 w-5 mr-3 text-pink-500"></i>
+                            <span>เปิดทุกวัน: 10:00 - 22:00 น.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-pink-500">รับข่าวสาร</h3>
+                    <p class="text-gray-400 mb-4">สมัครสมาชิกเพื่อรับโปรโมชั่นพิเศษก่อนใคร</p>
+                    <form class="flex flex-col space-y-3" onsubmit="event.preventDefault(); showToast('ขอบคุณที่ติดตามข่าวสาร!');">
+                        <input type="email" placeholder="อีเมลของคุณ" class="bg-gray-800 text-white border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-pink-500 outline-none w-full" required>
+                        <button type="submit" class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-lg font-semibold transition w-full">
+                            สมัครสมาชิก
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2024 Pink Paradise Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-white/95', 'shadow-md');
+                navbar.classList.remove('bg-white/0', 'shadow-none');
+            } else {
+                // Keep sticky but transparent at very top if needed, 
+                // but for this design consistent white bg looks cleaner on scroll
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenu.classList.contains('hidden') ? 'menu' : 'x';
+            // Simple logic to swap icon using Lucide (re-render might be needed for dynamic swap, 
+            // but simplified here we just toggle visibility)
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Filter Menu Function
+        function filterMenu(category, btn) {
+            // Update Active Button
+            document.querySelectorAll('.menu-tab').forEach(b => {
+                b.classList.remove('active', 'bg-pink-500', 'text-white', 'shadow-md');
+                b.classList.add('bg-pink-50', 'text-gray-600', 'hover:bg-pink-100');
+            });
+            btn.classList.remove('bg-pink-50', 'text-gray-600', 'hover:bg-pink-100');
+            btn.classList.add('active', 'bg-pink-500', 'text-white', 'shadow-md');
+
+            // Filter Items
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                    // Add small animation
+                    item.animate([
+                        { transform: 'scale(0.9)', opacity: 0 },
+                        { transform: 'scale(1)', opacity: 1 }
+                    ], {
+                        duration: 300,
+                        easing: 'ease-out'
+                    });
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Shopping Cart / Toast Notification Logic
+        function addToCart(itemName) {
+            showToast(`เพิ่ม "${itemName}" ลงในตะกร้าแล้ว`);
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = 'toast bg-gray-800 text-white px-6 py-4 rounded-lg shadow-xl flex items-center gap-3 min-w-[300px] border-l-4 border-pink-500';
+            toast.innerHTML = `
+                <i data-lucide="check-circle" class="text-pink-500 h-5 w-5"></i>
+                <span class="font-medium">${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            lucide.createIcons(); // Refresh icons for new element
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('hiding');
+                toast.addEventListener('animationend', () => {
+                    toast.remove();
+                });
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
